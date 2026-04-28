@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Sistema de inscripción validada para NASA Space Apps Challenge 2026 - SpaceConnect Lite" />
+    <title>SpaceConnect Lite | NASA Space Apps Challenge 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background: #0b0f1a;
+            color: #e2e8f0;
+            min-height: 100vh
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e293b
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 3px
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b
+        }
+
+        input:focus,
+        select:focus,
+        button:focus {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px
+        }
+
+        input[type="checkbox"] {
+            cursor: pointer;
+            accent-color: #3b82f6;
+            width: 18px;
+            height: 18px
+        }
+
+        .screen {
+            display: none;
+            min-height: 100vh
+        }
+
+        .screen.active {
+            display: flex
+        }
+
+        /* Hero */
+        .hero {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: radial-gradient(ellipse at 50% 0%, #1e3a5f 0%, #0b0f1a 70%);
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Ccircle cx='50' cy='80' r='1' fill='%23fff' opacity='.3'/%3E%3Ccircle cx='200' cy='30' r='1.2' fill='%23fff' opacity='.5'/%3E%3Ccircle cx='350' cy='120' r='.8' fill='%23fff' opacity='.4'/%3E%3Ccircle cx='100' cy='300' r='1' fill='%23fff' opacity='.3'/%3E%3Ccircle cx='300' cy='250' r='1.5' fill='%23fff' opacity='.4'/%3E%3Ccircle cx='250' cy='380' r='.7' fill='%23fff' opacity='.3'/%3E%3Ccircle cx='80' cy='180' r='1.1' fill='%23fff' opacity='.35'/%3E%3Ccircle cx='380' cy='50' r='.9' fill='%23fff' opacity='.45'/%3E%3C/svg%3E");
+            animation: drift 60s linear infinite
+        }
+
+        @keyframes drift {
+            to {
+                background-position: 400px 400px
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 640px;
+            text-align: center
+        }
+
+        .icon-box {
+            display: inline-flex;
+            padding: 1rem;
+            background: rgba(59, 130, 246, .15);
+            border: 1px solid rgba(59, 130, 246, .3);
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            animation: float 3s ease-in-out infinite
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        .icon-box svg {
+            width: 48px;
+            height: 48px;
+            color: #60a5fa
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 3.75rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: .75rem
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, #60a5fa, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #94a3b8;
+            max-width: 28rem;
+            margin: 0 auto 2rem
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: .875rem 2rem;
+            border-radius: .75rem;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border: none;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: inherit;
+            text-decoration: none
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, .35)
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(59, 130, 246, .5)
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, .06);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, .12)
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, .1)
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+            max-width: 28rem;
+            width: 100%
+        }
+
+        .stat-val {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        .stat-lbl {
+            font-size: .8rem;
+            color: #64748b;
+            margin-top: .15rem
+        }
+
+        /* Form Layout */
+        .form-screen {
+            flex-direction: column;
+            background: #0f172a
+        }
+
+        .progress-bar {
+            background: #1e293b;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 1.25rem 1.5rem
+        }
+
+        .progress-inner {
+            max-width: 48rem;
+            margin: 0 auto
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: .75rem
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: .9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .25rem .5rem;
+            border-radius: .5rem;
+            transition: color .2s
+        }
+
+        .back-btn:hover {
+            color: #e2e8f0
+        }
+
+        .step-label {
+            font-size: .85rem;
+            color: #64748b
+        }
+
+        .track {
+            width: 100%;
+            height: 6px;
+            background: #1e293b;
+            border-radius: 3px;
+            overflow: hidden
+        }
+
+        .track-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #818cf8);
+            border-radius: 3px;
+            transition: width .5s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .form-body {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding: 2.5rem 1.5rem 4rem
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: 1.25rem;
+            padding: 2.5rem;
+            max-width: 40rem;
+            width: 100%
+        }
+
+        .step-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: .75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem
+        }
+
+        .step-icon svg {
+            width: 24px;
+            height: 24px
+        }
+
+        .step-icon.blue {
+            background: rgba(59, 130, 246, .15);
+            color: #60a5fa
+        }
+
+        .step-icon.green {
+            background: rgba(34, 197, 94, .15);
+            color: #4ade80
+        }
+
+        .step-icon.amber {
+            background: rgba(245, 158, 11, .15);
+            color: #fbbf24
+        }
+
+        .card h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: .35rem
+        }
+
+        .card .subtitle {
+            color: #94a3b8;
+            margin-bottom: 2rem
+        }
+
+        .field {
+            margin-bottom: 1.25rem
+        }
+
+        .field label {
+            display: block;
+            font-size: .85rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: .5rem
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: .75rem;
+            padding: .75rem 1rem;
+            color: #e2e8f0;
+            font-size: .95rem;
+            font-family: inherit;
+            transition: border-color .2s
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #3b82f6
+        }
+
+        .field input::placeholder {
+            color: #475569
+        }
+
+        .field select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center
+        }
+
+        .field option {
+            background: #1e293b;
+            color: #e2e8f0
+        }
+
+        .field .hint {
+            font-size: .75rem;
+            color: #64748b;
+            margin-top: .35rem
+        }
+
+        .field .error {
+            font-size: .75rem;
+            color: #f87171;
+            margin-top: .35rem
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem
+        }
+
+        @media(max-width:640px) {
+            .grid-2 {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .info-box {
+            border-radius: .75rem;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+            font-size: .9rem;
+            line-height: 1.55
+        }
+
+        .info-box.blue {
+            background: rgba(59, 130, 246, .08);
+            border: 1px solid rgba(59, 130, 246, .2)
+        }
+
+        .info-box.amber {
+            background: rgba(245, 158, 11, .08);
+            border: 1px solid rgba(245, 158, 11, .2)
+        }
+
+        .info-box.green {
+            background: rgba(34, 197, 94, .08);
+            border: 1px solid rgba(34, 197, 94, .2)
+        }
+
+        .info-box h3 {
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: .5rem;
+            font-size: .95rem
+        }
+
+        .info-box a {
+            color: #60a5fa;
+            text-decoration: underline
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: .75rem;
+            cursor: pointer
+        }
+
+        .checkbox-row span {
+            font-size: .875rem;
+            color: #94a3b8;
+            line-height: 1.5
+        }
+
+        .checkbox-row:hover span {
+            color: #cbd5e1
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.25rem
+        }
+
+        .mode-btn {
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: .75rem;
+            padding: 1.25rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: inherit
+        }
+
+        .mode-btn:hover {
+            border-color: #475569
+        }
+
+        .mode-btn.selected {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, .08)
+        }
+
+        .mode-btn svg {
+            width: 32px;
+            height: 32px;
+            margin: 0 auto .5rem;
+            display: block;
+            color: #475569
+        }
+
+        .mode-btn.selected svg {
+            color: #60a5fa
+        }
+
+        .mode-btn .mode-title {
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: .15rem
+        }
+
+        .mode-btn .mode-sub {
+            font-size: .75rem;
+            color: #64748b
+        }
+
+        .upload-area {
+            border: 2px dashed #334155;
+            border-radius: .75rem;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            transition: border-color .2s;
+            background: rgba(15, 23, 42, .5)
+        }
+
+        .upload-area:hover {
+            border-color: #3b82f6
+        }
+
+        .upload-area input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer
+        }
+
+        .upload-area svg {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto .75rem;
+            color: #475569
+        }
+
+        .upload-area.done svg {
+            color: #4ade80
+        }
+
+        .upload-area p {
+            color: #94a3b8;
+            font-size: .9rem
+        }
+
+        .upload-area .change {
+            font-size: .85rem;
+            color: #64748b;
+            cursor: pointer;
+            margin-top: .5rem
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .75rem;
+            font-size: .875rem
+        }
+
+        .summary-grid .sg-label {
+            font-size: .7rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+            margin-bottom: .15rem
+        }
+
+        .summary-grid .sg-value {
+            font-weight: 600;
+            color: #f1f5f9;
+            word-break: break-word
+        }
+
+        .summary-grid .full {
+            grid-column: 1/-1
+        }
+
+        .btn-continue {
+            width: 100%;
+            padding: 1rem;
+            border-radius: .75rem;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all .2s;
+            margin-top: 2rem
+        }
+
+        .btn-continue.enabled {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, .3)
+        }
+
+        .btn-continue.enabled:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 28px rgba(59, 130, 246, .45)
+        }
+
+        .btn-continue.disabled {
+            background: #1e293b;
+            color: #475569;
+            cursor: not-allowed
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #22c55e, #16a34a) !important
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 6px 28px rgba(34, 197, 94, .45) !important
+        }
+
+        /* Success */
+        .success {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: radial-gradient(ellipse at 50% 30%, #0f2b1d 0%, #0b0f1a 70%);
+            text-align: center
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(34, 197, 94, .15);
+            border: 2px solid rgba(34, 197, 94, .2);
+            border-radius: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: pop .4s cubic-bezier(.175, .885, .32, 1.275)
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            color: #4ade80
+        }
+
+        .success h1 {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            margin-bottom: .5rem
+        }
+
+        .success .subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem
+        }
+
+        .success-card {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: left;
+            max-width: 32rem;
+            margin: 0 auto 1.5rem;
+            width: 100%
+        }
+
+        .success-card h3 {
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 1rem
+        }
+
+        .success-card p {
+            font-size: .85rem;
+            color: #94a3b8;
+            padding: .25rem 0
+        }
+
+        .success-card p span {
+            font-weight: 600;
+            color: #cbd5e1
+        }
+
+        .steps-list {
+            list-style: none;
+            padding: 0
+        }
+
+        .steps-list li {
+            display: flex;
+            gap: .5rem;
+            padding: .35rem 0;
+            font-size: .875rem;
+            color: #94a3b8
+        }
+
+        .steps-list li b {
+            color: #60a5fa
+        }
+
+        .custom-field {
+            background: rgba(59, 130, 246, .06);
+            border: 1px solid rgba(59, 130, 246, .15);
+            border-radius: .75rem;
+            padding: 1rem;
+            margin-top: .75rem
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .edit-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            color: #60a5fa;
+            font-size: .85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit
+        }
+
+        .edit-link:hover {
+            color: #93bbfc
+        }
+
+        .nasa-steps {
+            list-style: none;
+            padding: 0;
+            margin: .75rem 0
+        }
+
+        .nasa-steps li {
+            display: flex;
+            gap: .5rem;
+            padding: .3rem 0;
+            font-size: .875rem;
+            color: #94a3b8
+        }
+
+        .nasa-steps li b {
+            color: #f59e0b;
+            min-width: 1.2em
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SCREEN 0: Hero -->
+    <div id="screen-0" class="screen hero active">
+        <div class="hero-content">
+            <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                    <path
+                        d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                </svg></div>
+            <h1>Space<span>Connect</span></h1>
+            <p>Sistema de inscripción validada para NASA Space Apps Challenge 2026</p>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="goTo(1)">Comenzar inscripción <svg
+                        xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        style="margin-left:.5rem">
+                        <path d="m9 18 6-6-6-6" />
+                    </svg></button>
+                <a href="https://www.spaceappschallenge.org" target="_blank" rel="noopener"
+                    class="btn btn-secondary">Portal NASA</a>
+            </div>
+            <div class="stats">
+                <div>
+                    <div class="stat-val">5</div>
+                    <div class="stat-lbl">Pasos simples</div>
+                </div>
+                <div>
+                    <div class="stat-val">48h</div>
+                    <div class="stat-lbl">Validación</div>
+                </div>
+                <div>
+                    <div class="stat-val">100%</div>
+                    <div class="stat-lbl">Seguro</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREENS 1-5: Form -->
+    <div id="screen-form" class="screen form-screen">
+        <div class="progress-bar">
+            <div class="progress-inner">
+                <div class="progress-top">
+                    <button class="back-btn" onclick="goBack()"><svg xmlns="http://www.w3.org/2000/svg" width="18"
+                            height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m15 18-6-6 6-6" />
+                        </svg> Atrás</button>
+                    <div class="step-label">Paso <span id="stepNum">1</span> de 5</div>
+                </div>
+                <div class="track">
+                    <div id="trackFill" class="track-fill" style="width:20%"></div>
+                </div>
+            </div>
+        </div>
+        <div class="form-body">
+            <div class="card">
+
+                <!-- Step 1 -->
+                <div id="step-1" class="step-content">
+                    <div class="step-icon blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg></div>
+                    <h2>Autorización de datos</h2>
+                    <p class="subtitle">Protección de tu información personal</p>
+                    <div class="info-box blue">
+                        <h3>Política de tratamiento de datos</h3>
+                        <p style="font-size:.85rem;color:#94a3b8;margin-bottom:.5rem">Al continuar, autorizas el
+                            tratamiento de tus datos personales de acuerdo con la Política de tratamiento de datos de la
+                            UNAD.</p>
+                        <a href="https://sgeneral.unad.edu.co/images/documentos/capsulas/2019/POLI_TRAT_DATO_PERS_UNAD.pdf"
+                            target="_blank" rel="noopener">Consultar política completa</a>
+                    </div>
+                    <label class="checkbox-row" style="margin-top:1.5rem">
+                        <input type="checkbox" id="dataAuth" onchange="updateValidation()" />
+                        <span><strong>Autorizo el tratamiento de mis datos personales</strong> de acuerdo con la
+                            Política de tratamiento de datos de la UNAD y acepto que esta información será utilizada
+                            únicamente para los fines del NASA Space Apps Challenge 2026.</span>
+                    </label>
+                </div>
+
+                <!-- Step 2 -->
+                <div id="step-2" class="step-content hidden">
+                    <div class="step-icon blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10 9 9 9 8 9" />
+                        </svg></div>
+                    <h2>Datos personales</h2>
+                    <p class="subtitle">Información básica del participante</p>
+                    <div class="field"><label>Nombre completo del participante</label><input type="text" id="fullName"
+                            oninput="updateValidation()" placeholder="Juan Pérez García" /></div>
+                    <div class="grid-2">
+                        <div class="field"><label>Tipo de documento</label><select id="documentType"
+                                onchange="updateValidation()">
+                                <option value="">Selecciona</option>
+                            </select></div>
+                        <div class="field"><label>Número de documento</label><input type="text" id="documentNumber"
+                                oninput="onlyNumbers(this);updateValidation()" placeholder="1234567890" />
+                            <p class="hint">Solo números</p>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field"><label>Tipo de participante / Estamento</label><select id="participantType"
+                                onchange="updateValidation()">
+                                <option value="">Selecciona</option>
+                            </select></div>
+                        <div class="field"><label>Cargo u ocupación</label><input type="text" id="jobRole"
+                                oninput="updateValidation()" placeholder="Ej: Estudiante de Ingeniería" /></div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field"><label>Teléfono / WhatsApp</label><input type="tel" id="phone"
+                                oninput="onlyNumbers(this);updateValidation()" placeholder="3001234567" />
+                            <p class="hint">Solo números, sin indicativo</p>
+                        </div>
+                        <div class="field"><label>Nacionalidad</label><select id="nationality"
+                                onchange="toggleCustom('nationality','Otra','customNatWrap');updateValidation()">
+                                <option value="">Selecciona</option>
+                            </select></div>
+                    </div>
+                    <div id="customNatWrap" class="custom-field hidden">
+                        <div class="field" style="margin:0"><label>Escribe tu nacionalidad</label><input type="text"
+                                id="customNationality" oninput="updateValidation()"
+                                placeholder="Ej: Canadiense, Japonesa, etc." /></div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div id="step-3" class="step-content hidden">
+                    <div class="step-icon blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                            <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                            <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                            <path d="M10 6h4" />
+                            <path d="M10 10h4" />
+                            <path d="M10 14h4" />
+                            <path d="M10 18h4" />
+                        </svg></div>
+                    <h2>Información institucional</h2>
+                    <p class="subtitle">Datos de tu institución educativa</p>
+                    <div class="field"><label>Institución de origen</label><select id="institution"
+                            onchange="toggleCustom('institution','Otra','customInstWrap');toggleUnad();updateValidation()">
+                            <option value="">Selecciona</option>
+                        </select></div>
+                    <div id="customInstWrap" class="custom-field hidden">
+                        <div class="field" style="margin:0"><label>Nombre de tu institución</label><input type="text"
+                                id="customInstitution" oninput="updateValidation()"
+                                placeholder="Nombre completo de tu institución" /></div>
+                    </div>
+                    <div class="field"><label>País de la institución</label><select id="institutionCountry"
+                            onchange="toggleCustom('institutionCountry','Otro','customCountryWrap');updateValidation()">
+                            <option value="">Selecciona</option>
+                        </select></div>
+                    <div id="customCountryWrap" class="custom-field hidden">
+                        <div class="field" style="margin:0"><label>País de tu institución</label><input type="text"
+                                id="customCountry" oninput="updateValidation()" placeholder="Ej: Canadá, Japón, etc." />
+                        </div>
+                    </div>
+                    <div class="field"><label>Programa académico</label><select id="academicProgram"
+                            onchange="toggleCustom('academicProgram','Otro','customProgWrap');updateValidation()">
+                            <option value="">Selecciona</option>
+                        </select></div>
+                    <div id="customProgWrap" class="custom-field hidden">
+                        <div class="field" style="margin:0"><label>Tu programa académico</label><input type="text"
+                                id="customProgram" oninput="updateValidation()"
+                                placeholder="Ej: Ingeniería Química, Diseño Gráfico, etc." /></div>
+                    </div>
+                    <div class="field"><label>Correo institucional</label><input type="email" id="institutionalEmail"
+                            oninput="validateEmailField();updateValidation()"
+                            placeholder="tu.nombre@universidad.edu.co" />
+                        <p id="emailError" class="error hidden"></p>
+                    </div>
+                    <div id="unadFields" class="hidden">
+                        <div class="field"><label>Zona UNAD</label><select id="unadZone">
+                                <option value="">Selecciona</option>
+                            </select></div>
+                        <div class="field"><label>Centro UNAD</label><input type="text" id="unadCenter"
+                                placeholder="Nombre del centro" /></div>
+                        <div class="field"><label>Grupo de investigación o semillero (opcional)</label><input
+                                type="text" id="researchGroup" placeholder="Nombre del grupo o semillero" /></div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div id="step-4" class="step-content hidden">
+                    <div class="step-icon blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                            <path
+                                d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                        </svg></div>
+                    <h2>Modalidad y registro NASA</h2>
+                    <p class="subtitle">Configura tu participación</p>
+                    <label
+                        style="display:block;font-size:.85rem;font-weight:600;color:#cbd5e1;margin-bottom:.75rem">Modalidad
+                        de participación</label>
+                    <div class="mode-grid">
+                        <button type="button" id="modeVirtual" class="mode-btn" onclick="selectMode('Virtual')"><svg
+                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="2" y1="12" x2="22" y2="12" />
+                                <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                            </svg>
+                            <div class="mode-title">Virtual</div>
+                            <div class="mode-sub">Desde casa</div>
+                        </button>
+                        <button type="button" id="modePresencial" class="mode-btn"
+                            onclick="selectMode('Presencial')"><svg xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                            <div class="mode-title">Presencial</div>
+                            <div class="mode-sub">En el evento</div>
+                        </button>
+                    </div>
+                    <div class="info-box amber">
+                        <h3>Registro en NASA</h3>
+                        <ol class="nasa-steps">
+                            <li><b>1.</b> Regístrate en el portal oficial de NASA</li>
+                            <li><b>2.</b> Guarda tu nombre de usuario</li>
+                            <li><b>3.</b> Regresa aquí para continuar</li>
+                        </ol>
+                        <a href="https://www.spaceappschallenge.org" target="_blank" rel="noopener"
+                            class="btn btn-primary" style="padding:.6rem 1.25rem;font-size:.85rem;margin-top:.5rem">Ir
+                            al Portal NASA <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" style="margin-left:.35rem">
+                                <path d="m9 18 6-6-6-6" />
+                            </svg></a>
+                    </div>
+                    <div class="field"><label>Usuario de NASA</label><input type="text" id="nasaUsername"
+                            oninput="updateValidation()" placeholder="tu_usuario_nasa" /></div>
+                    <div class="field"><label>Área de interés</label><select id="interest"
+                            onchange="updateValidation()">
+                            <option value="">Selecciona</option>
+                        </select></div>
+                </div>
+
+                <!-- Step 5 -->
+                <div id="step-5" class="step-content hidden">
+                    <div class="step-icon green"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg></div>
+                    <h2>Validación y Resumen</h2>
+                    <p class="subtitle">Revisa tu información antes de enviar</p>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+                        <h3 style="font-weight:700;color:#f1f5f9">Resumen de inscripción</h3>
+                        <button class="edit-link" onclick="goTo(1)"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+                                height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                            </svg> Editar</button>
+                    </div>
+                    <div id="summaryGrid" class="summary-grid"></div>
+                    <div class="field" style="margin-top:1.5rem"><label>Nombre del equipo</label><input type="text"
+                            id="teamName" oninput="updateValidation()" placeholder="Los Innovadores Espaciales" /></div>
+                    <div class="field">
+                        <label>Captura de registro NASA</label>
+                        <div id="uploadArea" class="upload-area" onclick="document.getElementById('fileInput').click()">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                            <p id="uploadText">Arrastra tu imagen aquí o haz clic para seleccionar</p>
+                            <input type="file" id="fileInput" accept="image/*" onchange="handleFile(this)"
+                                style="display:none" />
+                        </div>
+                        <p class="hint" style="margin-top:.5rem">Captura de tu perfil registrado en NASA Space Apps
+                            Challenge</p>
+                    </div>
+                    <div class="info-box green">
+                        <div style="display:flex;gap:.75rem"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px">
+                                <path
+                                    d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                            </svg>
+                            <div>
+                                <p style="font-weight:600;color:#f1f5f9;margin-bottom:.25rem">Validación institucional
+                                </p>
+                                <p style="font-size:.85rem;color:#94a3b8">Tu coordinador institucional revisará tu
+                                    solicitud en 48 horas</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-box blue">
+                        <p style="font-size:.85rem;color:#94a3b8"><strong style="color:#f1f5f9">Importante:</strong>
+                            Revisa cuidadosamente toda tu información antes de enviar. Si encuentras algún error, usa el
+                            botón "Editar" arriba.</p>
+                    </div>
+                </div>
+
+                <button id="continueBtn" class="btn-continue disabled" onclick="handleContinue()">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 6: Success -->
+    <div id="screen-6" class="screen success">
+        <div style="max-width:36rem;width:100%">
+            <div class="success-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                </svg></div>
+            <h1>¡Inscripción completada!</h1>
+            <p class="subtitle">Tu solicitud ha sido enviada exitosamente</p>
+            <div id="successSummary" class="success-card"></div>
+            <div class="success-card">
+                <h3>Próximos pasos:</h3>
+                <ol class="steps-list">
+                    <li><b>1.</b> <span id="confirmEmail"></span></li>
+                    <li><b>2.</b> Validación institucional (48 horas)</li>
+                    <li><b>3.</b> Notificación de confirmación final</li>
+                    <li><b>4.</b> ¡Prepárate para el evento! 6-7 Oct 2026</li>
+                </ol>
+            </div>
+            <button class="btn btn-primary" onclick="resetForm()" style="margin-top:1rem">Volver al inicio</button>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // CONFIGURACIÓN – pega aquí la URL de tu Apps Script Web App
+        // Sigue las instrucciones de apps-script.js para obtenerla
+        // =====================================================================
+        const APPS_SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT';
+
+        // Data constants
+        const documentTypes = ['Cédula de ciudadanía', 'Cédula de extranjería', 'Pasaporte', 'Tarjeta de identidad'];
+        const participantTypes = ['Estudiante', 'Docente', 'Investigador', 'Administrativo', 'Egresado', 'Externo'];
+        const nationalities = ['Colombia', 'Argentina', 'México', 'Chile', 'Perú', 'Ecuador', 'Venezuela', 'Brasil', 'España', 'Estados Unidos', 'Otra'];
+        const institutions = ['Universidad Nacional Abierta y a Distancia - UNAD', 'Universidad Nacional de Colombia', 'Universidad de los Andes', 'Universidad EAFIT', 'Pontificia Universidad Javeriana', 'Universidad del Valle', 'Otra'];
+        const countries = ['Colombia', 'Argentina', 'México', 'Chile', 'Perú', 'Ecuador', 'Venezuela', 'Brasil', 'España', 'Estados Unidos', 'Otro'];
+        const academicPrograms = ['Ingeniería de Sistemas', 'Ingeniería Aeroespacial', 'Ingeniería Electrónica', 'Ingeniería Mecánica', 'Ingeniería Ambiental', 'Ingeniería Industrial', 'Física', 'Astronomía', 'Matemáticas', 'Ciencias de la Computación', 'Ingeniería de Telecomunicaciones', 'Geología', 'Ciencias Ambientales', 'Arquitectura', 'Diseño Industrial', 'Biología', 'Química', 'Ingeniería Biomédica', 'Ciencia de Datos', 'Ingeniería de Software', 'Otro'];
+        const unadZones = ['Zona Amazonia-Orinoquia', 'Zona Caribe', 'Zona Centro Bogotá-Cundinamarca', 'Zona Centro Boyacá', 'Zona Centro Sur', 'Zona Centro Oriente', 'Zona Occidente', 'Zona Sur', 'No aplica'];
+        const interests = ['Cambio Climático', 'Análisis de Datos', 'Inteligencia Artificial', 'Observación Terrestre', 'Exploración Espacial', 'Sostenibilidad'];
+
+        let currentStep = 0, uploadedFileName = null, selectedMode = '', isSubmitting = false;
+
+        // Populate selects
+        function populateSelect(id, arr) { const s = document.getElementById(id); arr.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; s.appendChild(o) }) }
+        populateSelect('documentType', documentTypes);
+        populateSelect('participantType', participantTypes);
+        populateSelect('nationality', nationalities);
+        populateSelect('institution', institutions);
+        populateSelect('institutionCountry', countries);
+        populateSelect('academicProgram', academicPrograms);
+        populateSelect('unadZone', unadZones);
+        populateSelect('interest', interests);
+
+        function $(id) { return document.getElementById(id) }
+        function val(id) { return $(id) ? $(id).value.trim() : '' }
+        function onlyNumbers(el) { el.value = el.value.replace(/\D/g, '') }
+
+        function toggleCustom(selId, triggerVal, wrapId) {
+            const show = val(selId) === triggerVal;
+            $(wrapId).classList.toggle('hidden', !show);
+        }
+        function toggleUnad() {
+            const show = val('institution') === 'Universidad Nacional Abierta y a Distancia - UNAD';
+            $('unadFields').classList.toggle('hidden', !show);
+        }
+        function validateEmailField() {
+            const v = val('institutionalEmail');
+            const err = $('emailError');
+            if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = 'Por favor ingresa un correo electrónico válido'; err.classList.remove('hidden') }
+            else { err.classList.add('hidden') }
+        }
+        function selectMode(m) {
+            selectedMode = m;
+            $('modeVirtual').classList.toggle('selected', m === 'Virtual');
+            $('modePresencial').classList.toggle('selected', m === 'Presencial');
+            updateValidation();
+        }
+
+        function handleFile(input) {
+            const f = input.files[0];
+            if (f && f.type.startsWith('image/')) {
+                uploadedFileName = f.name;
+                $('uploadArea').classList.add('done');
+                $('uploadText').innerHTML = '<strong style="color:#4ade80">' + f.name + '</strong><br><span class="change">Clic para cambiar</span>';
+                updateValidation();
+            }
+        }
+
+        function getResolvedVal(selId, customId, trigger) {
+            const s = val(selId); return s === trigger ? val(customId) : s;
+        }
+
+        function validateStep() {
+            switch (currentStep) {
+                case 1: return $('dataAuth').checked;
+                case 2: return val('fullName') && val('documentType') && val('documentNumber') && val('participantType') && val('jobRole') && val('phone') && getResolvedVal('nationality', 'customNationality', 'Otra');
+                case 3: return getResolvedVal('institution', 'customInstitution', 'Otra') && getResolvedVal('institutionCountry', 'customCountry', 'Otro') && getResolvedVal('academicProgram', 'customProgram', 'Otro') && val('institutionalEmail') && $('emailError').classList.contains('hidden');
+                case 4: return selectedMode && val('nasaUsername') && val('interest');
+                case 5: return uploadedFileName && val('teamName');
+                default: return true;
+            }
+        }
+        function updateValidation() {
+            const btn = $('continueBtn');
+            const ok = validateStep();
+            btn.classList.toggle('enabled', ok); btn.classList.toggle('disabled', !ok);
+            if (currentStep === 5) { btn.classList.toggle('btn-submit', ok); btn.textContent = ok ? '✓ Confirmar y Enviar Inscripción' : 'Confirmar y Enviar Inscripción' }
+        }
+
+        function showStep() {
+            for (let i = 1; i <= 5; i++) $('step-' + i).classList.toggle('hidden', i !== currentStep);
+            $('stepNum').textContent = currentStep;
+            $('trackFill').style.width = (currentStep / 5 * 100) + '%';
+            $('continueBtn').textContent = currentStep === 5 ? 'Confirmar y Enviar Inscripción' : 'Continuar';
+            $('continueBtn').classList.remove('btn-submit');
+            if (currentStep === 5) buildSummary();
+            updateValidation();
+        }
+
+        function buildSummary() {
+            const g = $('summaryGrid');
+            const rows = [
+                ['Participante', val('fullName')],
+                ['Documento', val('documentType') + ' – ' + val('documentNumber')],
+                ['Estamento', val('participantType')],
+                ['Cargo/Ocupación', val('jobRole')],
+                ['Teléfono', val('phone')],
+                ['Nacionalidad', getResolvedVal('nationality', 'customNationality', 'Otra')],
+                ['Institución', getResolvedVal('institution', 'customInstitution', 'Otra'), 'full'],
+                ['País institución', getResolvedVal('institutionCountry', 'customCountry', 'Otro')],
+                ['Programa', getResolvedVal('academicProgram', 'customProgram', 'Otro')],
+                ['Correo', val('institutionalEmail'), 'full'],
+                ['Modalidad', selectedMode],
+                ['Usuario NASA', val('nasaUsername')],
+                ['Área de interés', val('interest'), 'full']
+            ];
+            g.innerHTML = rows.map(r => '<div class="' + (r[2] || '') + '"><div class="sg-label">' + r[0] + '</div><div class="sg-value">' + (r[1] || '-') + '</div></div>').join('');
+        }
+
+        function goTo(step) {
+            currentStep = step;
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            if (step === 0) { $('screen-0').classList.add('active'); return }
+            if (step === 6) { showSuccess(); $('screen-6').classList.add('active'); return }
+            $('screen-form').classList.add('active');
+            showStep();
+        }
+        function goBack() { if (currentStep > 1) goTo(currentStep - 1); else goTo(0) }
+
+        function handleContinue() {
+            if (!validateStep()) return;
+            if (currentStep === 5) { handleSubmit(); return; }
+            goTo(currentStep + 1);
+        }
+
+        function handleSubmit() {
+            if (!validateStep() || isSubmitting) return;
+
+            const institution = getResolvedVal('institution', 'customInstitution', 'Otra');
+            const nationality = getResolvedVal('nationality', 'customNationality', 'Otra');
+            const institutionCountry = getResolvedVal('institutionCountry', 'customCountry', 'Otro');
+            const academicProgram = getResolvedVal('academicProgram', 'customProgram', 'Otro');
+
+            const payload = {
+                // Asistencia
+                documento: val('documentNumber'),
+                nombre: val('fullName'),
+                institucion: institution,
+                estamento: val('participantType'),
+                cargo: val('jobRole'),
+                correo: val('institutionalEmail'),
+                telefono: val('phone'),
+                // Internacionalización
+                tipoDocumento: val('documentType'),
+                tipoParticipante: val('participantType'),
+                nacionalidad: nationality,
+                paisInstitucion: institutionCountry,
+                programa: academicProgram,
+                zonaUnad: val('unadZone'),
+                centroUnad: val('unadCenter'),
+                grupoInvestigacion: val('researchGroup'),
+                // Otros
+                modalidad: selectedMode,
+                usuarioNasa: val('nasaUsername'),
+                areaInteres: val('interest'),
+                equipo: val('teamName')
+            };
+
+            const btn = $('continueBtn');
+            isSubmitting = true;
+            btn.textContent = '⏳ Enviando...';
+            btn.classList.remove('enabled'); btn.classList.add('disabled');
+
+            // Si no hay URL configurada, ir directo a pantalla de éxito (modo demo)
+            if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT') {
+                setTimeout(() => { isSubmitting = false; goTo(6); }, 800);
+                return;
+            }
+
+            fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(() => {
+                isSubmitting = false;
+                goTo(6);
+            }).catch(err => {
+                isSubmitting = false;
+                btn.textContent = '✓ Confirmar y Enviar Inscripción';
+                btn.classList.remove('disabled'); btn.classList.add('enabled', 'btn-submit');
+                alert('Error al enviar. Verifica tu conexión e intenta de nuevo.\n' + err.message);
+            });
+        }
+
+        function showSuccess() {
+            const rows = [['Participante', val('fullName')], ['Documento', val('documentType') + ' – ' + val('documentNumber')], ['Estamento', val('participantType')], ['Cargo', val('jobRole')], ['Teléfono', val('phone')], ['Correo', val('institutionalEmail')], ['Institución', getResolvedVal('institution', 'customInstitution', 'Otra')], ['País institución', getResolvedVal('institutionCountry', 'customCountry', 'Otro')], ['Programa', getResolvedVal('academicProgram', 'customProgram', 'Otro')], ['Modalidad', selectedMode], ['Usuario NASA', val('nasaUsername')], ['Equipo', val('teamName')], ['Área', val('interest')]];
+            $('successSummary').innerHTML = '<h3>Resumen de inscripción:</h3>' + rows.map(r => '<p><span>' + r[0] + ':</span> ' + (r[1] || '–') + '</p>').join('');
+            $('confirmEmail').textContent = 'Confirmación enviada a ' + val('institutionalEmail');
+        }
+
+        function resetForm() {
+            ['fullName', 'documentNumber', 'phone', 'jobRole', 'institutionalEmail', 'nasaUsername', 'teamName', 'unadCenter', 'researchGroup', 'customNationality', 'customInstitution', 'customCountry', 'customProgram'].forEach(id => { if ($(id)) $(id).value = '' });
+            ['documentType', 'participantType', 'nationality', 'institution', 'institutionCountry', 'academicProgram', 'unadZone', 'interest'].forEach(id => { if ($(id)) $(id).value = '' });
+            $('dataAuth').checked = false;
+            selectedMode = ''; uploadedFileName = null; isSubmitting = false;
+            $('modeVirtual').classList.remove('selected'); $('modePresencial').classList.remove('selected');
+            $('uploadArea').classList.remove('done'); $('uploadText').textContent = 'Arrastra tu imagen aquí o haz clic para seleccionar';
+            $('fileInput').value = '';
+            ['customNatWrap', 'customInstWrap', 'customCountryWrap', 'customProgWrap', 'unadFields'].forEach(id => $(id).classList.add('hidden'));
+            goTo(0);
+        }
+    </script>
+</body>
+
+</html>
